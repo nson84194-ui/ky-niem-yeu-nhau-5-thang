@@ -1,11 +1,12 @@
-# Kỷ niệm 5 tháng bên nhau
+# Hành trình 5 tháng bên nhau
 
-Trang web thiệp kỷ niệm, thiết kế để chạy trực tiếp trên GitHub Pages.
+Trang web kỷ niệm gồm đồng hồ đếm thời gian, các thẻ ký ức, tâm thư hiệu ứng gõ chữ, voucher và nhạc nền tạo trực tiếp bằng Web Audio API.
 
 ## Tùy chỉnh
 
-- Mở `index.html` để thay lời nhắn, ngày bắt đầu yêu (`startDate`) hoặc nội dung thiệp.
-- Thêm ảnh chung tên `anh.jpg` ở thư mục gốc để ảnh hiện trong khung tròn. Nếu chưa có ảnh, trang sẽ hiển thị biểu tượng mặc định.
+- Mở `index.html` để chỉnh nội dung, ngày bắt đầu (`startDate`) hoặc giai điệu.
+- Thêm ảnh chung tên `anh.jpg` vào thư mục gốc để ảnh hiện trong khung tròn; nếu chưa có ảnh, trang sẽ dùng biểu tượng mặc định.
+- Nhạc bắt đầu sau khi chạm hộp quà để đáp ứng yêu cầu tương tác của trình duyệt. Dùng nút nốt nhạc để bật/tắt.
 
 ## Xuất bản với GitHub Pages
 

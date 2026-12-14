@@ -3,218 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ff9a9e">
-  <title>Kỷ niệm 5 tháng bên nhau ❤️</title>
+  <meta name="theme-color" content="#ff758c">
+  <title>Hành Trình 5 Tháng Bên Nhau ❤️</title>
   <style>
     * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 16px; display: grid; place-items: center; overflow-x: hidden; background: linear-gradient(135deg, #ff9a9e, #fecfef); color: #444; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { min-height: 100vh; margin: 0; padding: 14px; display: flex; justify-content: center; align-items: center; overflow-x: hidden; background: linear-gradient(135deg, #ff758c, #ff7eb3 50%, #fecfef); color: #333; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
     button { font: inherit; }
-    .container { width: min(100%, 430px); padding: 28px 20px; border-radius: 25px; background: rgba(255, 255, 255, .95); box-shadow: 0 15px 35px rgba(255, 105, 135, .3); position: relative; z-index: 2; text-align: center; }
-    #gift-screen h2 { margin: 0 0 12px; color: #ff4b72; font-size: 22px; }
-    #gift-screen p { margin: 0 0 25px; color: #666; font-size: 15px; }
-    .gift-box { display: inline-block; padding: 0; border: 0; background: transparent; font-size: 90px; line-height: 1.2; cursor: pointer; animation: bounce 1.5s infinite; }
-    .gift-box:active { transform: scale(.9); }
+    .container { width: min(100%, 440px); padding: 24px 18px; border-radius: 26px; background: rgba(255,255,255,.95); box-shadow: 0 18px 40px rgba(214,51,108,.35); text-align: center; position: relative; z-index: 2; }
+    #music-btn { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: none; align-items: center; justify-content: center; border: 1.5px solid #ffb3c1; border-radius: 50%; background: #fff0f3; color: #ff3366; font-size: 16px; cursor: pointer; animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #intro-screen { padding: 20px 10px; }
+    #intro-screen h2 { margin: 0 0 10px; color: #ff3366; font-size: 22px; }
+    #intro-screen p { margin: 0 0 25px; color: #666; font-size: 14.5px; }
+    .gift-box { display: inline-block; padding: 0; border: 0; background: transparent; font-size: 92px; line-height: 1.2; cursor: pointer; animation: bounce 1.5s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.06); } }
+    #main-hub { display: none; animation: fade-in .7s ease; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 18px; padding: 6px; border-radius: 16px; background: #fff0f3; }
+    .tab-btn { padding: 8px 4px; border: 0; border-radius: 12px; background: transparent; color: #d6336c; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background .25s, color .25s; }
+    .tab-btn.active { background: #ff3366; color: #fff; box-shadow: 0 4px 10px rgba(255,51,102,.3); }
+    .tab-content { display: none; animation: fade-in .4s ease; }
+    .tab-content.active { display: block; }
+    .photo-ring { width: 110px; height: 110px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 3px; border: 4px solid #ff4b72; border-radius: 50%; background: #fff0f3; box-shadow: 0 6px 18px rgba(255,75,114,.3); font-size: 50px; }
+    .photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .title-main { margin: 0 0 14px; color: #ff3366; font-size: 19px; }
+    .clock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .clock-item { padding: 10px 4px; border: 1px solid #ffb3c1; border-radius: 14px; background: linear-gradient(180deg, #fff0f3, #ffe3e8); }
+    .clock-num { display: block; color: #ff1e56; font-size: 20px; font-weight: 800; }
+    .clock-label { color: #777; font-size: 11.5px; font-weight: 600; }
+    .sub-note { padding: 10px; border-radius: 12px; background: #f8f9fa; color: #555; font-size: 13.5px; line-height: 1.5; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flip-card { min-height: 135px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px 10px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff758c, #ff7eb3); color: #fff; box-shadow: 0 6px 15px rgba(255,117,140,.25); cursor: pointer; transition: background .3s, color .3s; }
+    .flip-card.flipped { border: 1.5px dashed #ff758c; background: #fff0f3; color: #d6336c; }
+    .flip-icon { margin-bottom: 5px; font-size: 24px; }
+    .flip-text { font-size: 12.2px; font-weight: 600; line-height: 1.4; }
+    .letter-box { min-height: 210px; padding: 16px; border: 1.5px solid #ffc2d1; border-radius: 18px; background: #fff9fa; color: #333; font-size: 14.3px; line-height: 1.65; text-align: justify; text-align-last: center; }
+    .letter-sign { display: none; margin-top: 12px; color: #ff3366; font-size: 15px; font-weight: 700; }
+    .voucher-list { display: flex; flex-direction: column; gap: 10px; }
+    .voucher-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border: 1.5px dashed #ff4b72; border-radius: 14px; background: #fff0f3; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+    .voucher-item.claimed { border-color: #20c997; background: #e6fcf5; color: #0ca678; }
+    .v-title { display: block; margin-bottom: 2px; color: #d6336c; font-size: 14px; font-weight: 700; }
+    .voucher-item.claimed .v-title { color: #099268; }
+    .v-desc { color: #666; font-size: 12px; }
+    .v-badge { padding: 6px 10px; border-radius: 20px; background: #ff3366; color: #fff; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .voucher-item.claimed .v-badge { background: #20c997; }
+    .falling { position: fixed; top: -30px; z-index: 1; pointer-events: none; font-size: 20px; animation: fall-down 5s linear forwards; }
+    @keyframes fall-down { to { transform: translateY(108vh) rotate(360deg); opacity: 0; } }
     button:focus-visible { outline: 3px solid #8a2450; outline-offset: 3px; }
-    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    #quiz-screen, #card-screen { display: none; animation: fade-in .5s ease; }
-    @keyframes fade-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
-    .step-badge { display: inline-block; margin-bottom: 12px; padding: 5px 14px; border-radius: 20px; background: #ffe3e8; color: #ff3366; font-size: 13px; font-weight: 700; }
-    .quiz-emoji { margin-bottom: 10px; font-size: 50px; }
-    #quiz-question { margin: 0 0 16px; color: #333; font-size: 17.5px; font-weight: 600; line-height: 1.5; }
-    #hint-msg { min-height: 20px; margin: 0 0 12px; color: #e63946; font-size: 14px; font-weight: 600; }
-    .choice-grid { display: flex; flex-direction: column; gap: 10px; }
-    .choice-btn { padding: 11px 16px; border: 1.5px solid #ffb3c1; border-radius: 15px; background: #fff0f3; color: #d6336c; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
-    .choice-btn:hover, .choice-btn:active { background: #ff4b72; color: #fff; }
-    .photo-frame { width: 105px; height: 105px; margin: 0 auto 12px; display: grid; place-items: center; overflow: hidden; border: 4px solid #ff758c; border-radius: 50%; background: #fff0f3; font-size: 46px; }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { margin: 0 0 10px; color: #ff3366; font-size: 19.5px; line-height: 1.35; }
-    .message { margin-bottom: 14px; color: #444; font-size: 14.2px; line-height: 1.6; text-align: justify; text-align-last: center; }
-    .counter-box { margin-bottom: 16px; padding: 9px; border: 1.5px dashed #ff758c; border-radius: 15px; background: #fff0f3; color: #d6336c; font-size: 13.8px; font-weight: 700; }
-    .counter-box span { color: #ff1e56; font-size: 18px; }
-    .btn-group { min-height: 44px; display: flex; justify-content: center; gap: 12px; }
-    .action-btn { padding: 10px 20px; border: 0; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .2s; }
-    .yes-style { background: linear-gradient(45deg, #ff3366, #ff6b8b); color: #fff; box-shadow: 0 5px 15px rgba(255, 51, 102, .4); }
-    .yes-style:hover { transform: scale(1.05); }
-    .no-style { background: #f1f3f5; color: #555; }
-    #reply-text { display: none; margin: 14px 0 0; color: #ff1e56; font-size: 16px; font-weight: 700; }
-    .heart { position: fixed; bottom: -20px; z-index: 1; pointer-events: none; font-size: 24px; animation: float-up 4s linear forwards; }
-    @keyframes float-up { from { transform: translateY(0) scale(.8); opacity: 1; } to { transform: translateY(-105vh) scale(1.3); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <main class="container">
-    <section id="gift-screen" aria-labelledby="gift-title">
-      <h2 id="gift-title">Có một bất ngờ nhỏ cho chị! ✨</h2>
-      <p>Chị chạm vào hộp quà để vượt qua 6 thử thách bí mật nhé</p>
+    <button id="music-btn" type="button" aria-label="Tắt nhạc" aria-pressed="true">🎵</button>
+    <section id="intro-screen" aria-labelledby="intro-title">
+      <h2 id="intro-title">Kỷ Niệm 5 Tháng Bên Nhau ✨</h2>
+      <p>Em có chuẩn bị một góc kỷ niệm nhỏ dành riêng cho chị. Bật loa lên và chạm vào hộp quà nhé!</p>
       <button class="gift-box" id="open-gift" type="button" aria-label="Mở hộp quà">🎁</button>
     </section>
-
-    <section id="quiz-screen" aria-labelledby="quiz-question" aria-hidden="true">
-      <div class="step-badge" id="step-label">Câu hỏi 1 / 6</div>
-      <div class="quiz-emoji" id="quiz-emoji" aria-hidden="true">🥺</div>
-      <div id="quiz-question" aria-live="polite"></div>
-      <div id="hint-msg" role="status" aria-live="polite"></div>
-      <div id="answer-area"></div>
-    </section>
-
-    <section id="card-screen" aria-labelledby="card-title" aria-hidden="true">
-      <div class="step-badge">Câu hỏi cuối cùng (6 / 6) ❤️</div>
-      <div class="photo-frame" id="avatar-box" aria-label="Ảnh kỷ niệm">
-        <img src="anh.jpg" alt="Ảnh kỷ niệm của hai chúng ta" onerror="this.remove(); this.parentElement.textContent = '💑';">
-      </div>
-      <h1 id="card-title">Chúc mừng kỷ niệm 5 tháng bên nhau của hai chúng ta nhé ❤️</h1>
-      <div class="message">
-        Mong rằng tình yêu này sẽ gắn kết lâu hơn nữa. Với hành trình tuy không dài nhưng đủ để hai đứa hiểu nhau, quan tâm lẫn nhau và yêu thương lẫn nhau. Em trân quý từng giây từng phút em dành cho chị. Cột mốc 5 tháng này sẽ là bước đệm cho một tình yêu bền vững giữa chúng ta.<br><br>
-        <strong>Nếu chị yêu em và bằng lòng, chị nguyện đi theo em chứ?</strong>
-      </div>
-      <div class="counter-box">Hành trình yêu của hai đứa mình:<br><span>5 tháng</span> (<span id="days-count" aria-live="polite">0</span> ngày bên nhau) 🥰</div>
-      <div class="btn-group" id="action-buttons">
-        <button class="action-btn yes-style" id="accept-btn" type="button">Chị đồng ý ❤️</button>
-        <button class="action-btn no-style" id="final-no" type="button">Để suy nghĩ 😜</button>
-      </div>
-      <p id="reply-text" role="status">Yayyy! Cảm ơn chị đã đồng ý, tụi mình sẽ cùng nhau đi thật xa nhé! 💖🥰</p>
+    <section id="main-hub" aria-label="Góc kỷ niệm">
+      <nav class="nav-tabs" aria-label="Các mục kỷ niệm">
+        <button class="tab-btn active" type="button" aria-selected="true" aria-controls="tab-0">⏳ Thời gian</button>
+        <button class="tab-btn" type="button" aria-selected="false" aria-controls="tab-1">🃏 Ký ức</button>
+        <button class="tab-btn" type="button" aria-selected="false" aria-controls="tab-2">💌 Tâm thư</button>
+        <button class="tab-btn" type="button" aria-selected="false" aria-controls="tab-3">🎟️ Quà tặng</button>
+      </nav>
+      <section class="tab-content active" id="tab-0" aria-label="Thời gian bên nhau">
+        <div class="photo-ring" id="avatar-box" aria-label="Ảnh kỷ niệm">
+          <img src="anh.jpg" alt="Ảnh kỷ niệm của hai chúng ta" onerror="this.remove(); this.parentElement.textContent = '💑';">
+        </div>
+        <h3 class="title-main">5 Tháng Trọn Vẹn Yêu Thương ❤️</h3>
+        <div class="clock-grid" aria-label="Thời gian bên nhau">
+          <div class="clock-item"><span class="clock-num" id="c-days">0</span><span class="clock-label">Ngày</span></div>
+          <div class="clock-item"><span class="clock-num" id="c-hours">00</span><span class="clock-label">Giờ</span></div>
+          <div class="clock-item"><span class="clock-num" id="c-mins">00</span><span class="clock-label">Phút</span></div>
+          <div class="clock-item"><span class="clock-num" id="c-secs">00</span><span class="clock-label">Giây</span></div>
+        </div>
+        <div class="sub-note">Từng giây đồng hồ đang chạy chính là từng khoảnh khắc em trân quý khi có chị ở bên. Chạm vào các mục phía trên để khám phá tiếp nhé! ✨</div>
+      </section>
+      <section class="tab-content" id="tab-1" aria-label="Ký ức">
+        <p style="font-size:13px;color:#666;margin-bottom:12px">Chạm vào từng tấm thẻ bên dưới để lật mở bí mật 👇</p>
+        <div class="cards-grid">
+          <button class="flip-card" type="button" data-icon="🌱" data-secret="Từ lần đầu tiên gặp chị, em đã thấy chị thật đặc biệt. Khoảnh khắc đó là khởi đầu cho hành trình 5 tháng tuyệt vời của tụi mình."><span class="flip-icon">🌱</span><span class="flip-text">Chạm mở thẻ #1<br>Lần đầu gặp chị</span></button>
+          <button class="flip-card" type="button" data-icon="💪" data-secret="Dạo này sức khỏe và việc học của chị thế nào rồi? Nhớ giữ gìn sức khỏe nhé, dù áp lực thế nào cũng phải cố gắng lên, luôn có em ở đây ủng hộ chị!"><span class="flip-icon">💪</span><span class="flip-text">Chạm mở thẻ #2<br>Sức khỏe &amp; Học tập</span></button>
+          <button class="flip-card" type="button" data-icon="🤝" data-secret="Cảm ơn chị đã luôn thấu hiểu cho hoàn cảnh của em. Ba mẹ em tuy nghiêm khắc nhưng thật lòng rất quan tâm và lo cho em, cảm ơn chị đã luôn bên cạnh em."><span class="flip-icon">🤝</span><span class="flip-text">Chạm mở thẻ #3<br>Sự thấu hiểu</span></button>
+          <button class="flip-card" type="button" data-icon="🚀" data-secret="Em mong tương lai hai đứa mình sẽ luôn sống hòa thuận, biết nhường nhịn, cùng nhau vượt qua mọi thử thách và gắn bó thật lâu dài chị nhé."><span class="flip-icon">🚀</span><span class="flip-text">Chạm mở thẻ #4<br>Tương lai hai đứa</span></button>
+        </div>
+      </section>
+      <section class="tab-content" id="tab-2" aria-label="Tâm thư">
+        <div class="letter-box"><span id="typewriter-text"></span><div class="letter-sign" id="letter-end">Yêu chị rất nhiều ❤️<br>— Kỷ niệm 5 tháng của hai chúng ta —</div></div>
+      </section>
+      <section class="tab-content" id="tab-3" aria-label="Quà tặng">
+        <p style="font-size:13px;color:#666;margin-bottom:12px">Chạm để nhận các đặc quyền kỷ niệm 5 tháng (chụp màn hình gửi em nhé) 🎁</p>
+        <div class="voucher-list">
+          <button class="voucher-item" type="button"><span><span class="v-title">💖 Vé Tình Yêu Chân Thành</span><span class="v-desc">Trọn vẹn sự quan tâm, trân trọng và yêu thương dành riêng cho chị.</span></span><span class="v-badge">Nhận vé</span></button>
+          <button class="voucher-item" type="button"><span><span class="v-title">🧸 Vé Dỗ Dành 24/7</span><span class="v-desc">Bất cứ lúc nào chị mệt hay dỗi, em luôn có mặt lắng nghe chị.</span></span><span class="v-badge">Nhận vé</span></button>
+          <button class="voucher-item" type="button"><span><span class="v-title">🌟 Vé 1 Điều Ước Bất Kỳ</span><span class="v-desc">Có hiệu lực vô thời hạn dành riêng cho chị.</span></span><span class="v-badge">Nhận vé</span></button>
+        </div>
+      </section>
     </section>
   </main>
-
   <script>
-    const startDate = "2026-07-15";
-    const questions = [
-      { type: "dodge", emoji: "🥺", text: "Suốt 5 tháng qua, chị có thấy em là người thương chị và quan tâm chị nhất không?", yesText: "Chắc chắn rồi ❤️", noText: "Hơi hơi thôi 😜" },
-      { type: "dodge", emoji: "🤝", text: "Sau này lỡ hai đứa có giận dỗi vu vơ, chị hứa là không được im lặng mà phải cùng em làm hòa nhé?", yesText: "Chị hứa luôn 🥰", noText: "Còn tùy nha 😝" },
-      { type: "choice", emoji: "🎂", text: "Thử thách trí nhớ: Ngày sinh nhật của em là ngày bao nhiêu?", options: [
-        { label: "A. 19/02", correct: false, msg: "Sai mất rồi, đảo ngược số mất tiêu! Thử lại nào 😜" },
-        { label: "B. 12/09", correct: true },
-        { label: "C. 21/09", correct: false, msg: "Suýt đúng rồi chị ơi, chọn lại đi nè 🙈" },
-        { label: "D. 12/10", correct: false, msg: "Lệch mất 1 tháng rồi, nghĩ kỹ lại xem nào 😆" }
-      ] },
-      { type: "choice", emoji: "🎮", text: "Đố chị biết tựa game yêu thích của em là game nào?", options: [
-        { label: "A. Free Fire", correct: false, msg: "Đúng nhưng chưa đủ chị ơi, em còn chơi game khác nữa! 😜" },
-        { label: "B. Liên Quân Mobile", correct: false, msg: "Cũng thích nhưng vẫn còn thiếu nha chị yêu! 😆" },
-        { label: "C. Brawl Stars", correct: false, msg: "Chuẩn luôn nhưng chưa hết đâu, chọn lại đi nè! 🔥" },
-        { label: "D. Tất cả các game trên ❤️", correct: true }
-      ] },
-      { type: "dodge", emoji: "🚀", text: "Chị có sẵn sàng cùng em đi tiếp từ mốc 5 tháng này sang 1 năm, 5 năm và lâu hơn nữa không?", yesText: "Sẵn sàng luôn 💖", noText: "Để xem đã 🙈" }
-    ];
-    let currentStep = 0;
-    let heartTimer;
+    const startDate = new Date(2026, 6, 15, 0, 0, 0);
+    const fullLetter = "Chúc mừng kỷ niệm 5 tháng bên nhau của hai chúng ta nhé. Mong rằng tình yêu này sẽ gắn kết lâu hơn nữa. Với hành trình tuy không dài nhưng đủ để hai đứa hiểu nhau, quan tâm lẫn nhau và yêu thương lẫn nhau. Em trân quý từng giây từng phút em dành cho chị. Cột mốc 5 tháng này sẽ là bước đệm cho một tình yêu bền vững giữa chúng ta. Nếu chị yêu em và bằng lòng, chị nguyện đi theo em chứ?";
+    const melody = [523.25,659.25,783.99,659.25,493.88,587.33,783.99,587.33,440,523.25,659.25,523.25,392,493.88,587.33,493.88,349.23,440,523.25,440,329.63,392,523.25,392,349.23,440,523.25,587.33,493.88,587.33,783.99];
+    let typingStarted = false;
+    let isPlaying = false;
+    let audioCtx = null;
+    let musicTimer = null;
+    let noteIndex = 0;
+    let clockTimer = null;
+    let fallingTimer = null;
 
-    const giftScreen = document.getElementById("gift-screen");
-    const quizScreen = document.getElementById("quiz-screen");
-    const cardScreen = document.getElementById("card-screen");
+    function playNote(frequency, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const oscillator = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration + 0.6);
+      oscillator.connect(gain);
+      gain.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + duration + 0.65);
+    }
 
-    function setScreen(activeScreen) {
-      for (const screen of [giftScreen, quizScreen, cardScreen]) {
-        const visible = screen === activeScreen;
-        screen.style.display = visible ? "block" : "none";
-        screen.setAttribute("aria-hidden", String(!visible));
+    function startMusicLoop() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      isPlaying = true;
+      function playNextNote() {
+        if (!isPlaying) return;
+        playNote(melody[noteIndex], 0.45);
+        noteIndex = (noteIndex + 1) % melody.length;
+        musicTimer = window.setTimeout(playNextNote, 450);
       }
+      playNextNote();
     }
 
-    function startQuiz() {
-      currentStep = 0;
-      renderQuestion();
-      setScreen(quizScreen);
-      if (!heartTimer) heartTimer = window.setInterval(createHeart, 350);
+    function openUniverse() {
+      document.getElementById("intro-screen").hidden = true;
+      document.getElementById("main-hub").style.display = "block";
+      const musicButton = document.getElementById("music-btn");
+      musicButton.style.display = "flex";
+      startMusicLoop();
+      updateClock();
+      clockTimer = window.setInterval(updateClock, 1000);
+      fallingTimer = window.setInterval(createFallingIcon, 350);
     }
 
-    function renderQuestion() {
-      const question = questions[currentStep];
-      document.getElementById("step-label").textContent = `Câu hỏi ${currentStep + 1} / 6`;
-      document.getElementById("quiz-emoji").textContent = question.emoji;
-      document.getElementById("quiz-question").textContent = question.text;
-      document.getElementById("hint-msg").textContent = "";
-      const answerArea = document.getElementById("answer-area");
-      answerArea.replaceChildren();
-
-      if (question.type === "dodge") {
-        const group = document.createElement("div");
-        group.className = "btn-group";
-        const yesButton = document.createElement("button");
-        yesButton.className = "action-btn yes-style";
-        yesButton.type = "button";
-        yesButton.textContent = question.yesText;
-        yesButton.addEventListener("click", nextQuestion);
-        const noButton = createDodgeButton("quiz-no", question.noText);
-        group.append(yesButton, noButton);
-        answerArea.appendChild(group);
+    function toggleMusic() {
+      const button = document.getElementById("music-btn");
+      if (isPlaying) {
+        isPlaying = false;
+        window.clearTimeout(musicTimer);
+        button.style.animationPlayState = "paused";
+        button.textContent = "🔇";
+        button.setAttribute("aria-label", "Bật nhạc");
+        button.setAttribute("aria-pressed", "false");
       } else {
-        const grid = document.createElement("div");
-        grid.className = "choice-grid";
-        for (const option of question.options) {
-          const button = document.createElement("button");
-          button.className = "choice-btn";
-          button.type = "button";
-          button.textContent = option.label;
-          button.addEventListener("click", () => {
-            if (option.correct) nextQuestion();
-            else document.getElementById("hint-msg").textContent = option.msg;
-          });
-          grid.appendChild(button);
-        }
-        answerArea.appendChild(grid);
+        button.style.animationPlayState = "running";
+        button.textContent = "🎵";
+        button.setAttribute("aria-label", "Tắt nhạc");
+        button.setAttribute("aria-pressed", "true");
+        startMusicLoop();
       }
     }
 
-    function nextQuestion() {
-      currentStep++;
-      if (currentStep < questions.length) {
-        renderQuestion();
-        return;
+    function switchTab(index) {
+      document.querySelectorAll(".tab-content").forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle("active", active);
+        tab.hidden = !active;
+      });
+      document.querySelectorAll(".tab-btn").forEach((button, i) => {
+        const active = i === index;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+      if (index === 2 && !typingStarted) {
+        typingStarted = true;
+        typeWriter(0);
       }
-      setScreen(cardScreen);
-      calculateDays();
     }
 
-    function calculateDays() {
-      const [year, month, day] = startDate.split("-").map(Number);
-      const start = Date.UTC(year, month - 1, day);
-      const now = new Date();
-      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      document.getElementById("days-count").textContent = Math.max(0, Math.floor((today - start) / 86400000));
+    function updateClock() {
+      const elapsed = Math.max(0, Date.now() - startDate.getTime());
+      document.getElementById("c-days").textContent = Math.floor(elapsed / 86400000);
+      document.getElementById("c-hours").textContent = String(Math.floor(elapsed / 3600000) % 24).padStart(2, "0");
+      document.getElementById("c-mins").textContent = String(Math.floor(elapsed / 60000) % 60).padStart(2, "0");
+      document.getElementById("c-secs").textContent = String(Math.floor(elapsed / 1000) % 60).padStart(2, "0");
     }
 
-    function createDodgeButton(id, label) {
-      const button = document.createElement("button");
-      button.id = id;
-      button.className = "action-btn no-style";
-      button.type = "button";
-      button.textContent = label;
-      button.addEventListener("pointerenter", () => dodge(id));
-      button.addEventListener("click", () => dodge(id));
-      return button;
+    function flipCard(card) {
+      if (card.classList.contains("flipped")) return;
+      card.classList.add("flipped");
+      card.replaceChildren();
+      const icon = document.createElement("span");
+      icon.className = "flip-icon";
+      icon.textContent = card.dataset.icon;
+      const text = document.createElement("span");
+      text.className = "flip-text";
+      text.textContent = card.dataset.secret;
+      card.append(icon, text);
+      card.setAttribute("aria-label", text.textContent);
     }
 
-    function dodge(buttonId) {
-      const button = document.getElementById(buttonId);
-      if (!button) return;
-      const x = Math.random() * 160 - 80;
-      const y = Math.random() * 120 - 60;
-      button.style.transform = `translate(${x}px, ${y}px)`;
+    function typeWriter(index) {
+      const output = document.getElementById("typewriter-text");
+      if (index < fullLetter.length) {
+        output.textContent += fullLetter.charAt(index);
+        window.setTimeout(() => typeWriter(index + 1), 32);
+      } else {
+        document.getElementById("letter-end").style.display = "block";
+      }
     }
 
-    function acceptLove() {
-      document.getElementById("action-buttons").hidden = true;
-      document.getElementById("reply-text").style.display = "block";
-      for (let i = 0; i < 25; i++) window.setTimeout(createHeart, i * 70);
+    function claimVoucher(voucher) {
+      if (voucher.classList.contains("claimed")) return;
+      voucher.classList.add("claimed");
+      voucher.querySelector(".v-badge").textContent = "Đã nhận ✅";
+      voucher.setAttribute("aria-pressed", "true");
+      for (let i = 0; i < 15; i++) window.setTimeout(createFallingIcon, i * 60);
     }
 
-    function createHeart() {
-      const heart = document.createElement("div");
-      const icons = ["❤️", "💖", "💕", "✨", "🌸"];
-      heart.className = "heart";
-      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-      heart.style.left = `${Math.random() * 100}vw`;
-      heart.style.animationDuration = `${Math.random() * 2 + 3}s`;
-      heart.setAttribute("aria-hidden", "true");
-      document.body.appendChild(heart);
-      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    function createFallingIcon() {
+      const element = document.createElement("div");
+      const icons = ["🌸", "❤️", "💖", "✨", "💕"];
+      element.className = "falling";
+      element.textContent = icons[Math.floor(Math.random() * icons.length)];
+      element.style.left = `${Math.random() * 100}vw`;
+      element.style.animationDuration = `${Math.random() * 2 + 3.5}s`;
+      element.setAttribute("aria-hidden", "true");
+      document.body.appendChild(element);
+      element.addEventListener("animationend", () => element.remove(), { once: true });
     }
 
-    document.getElementById("open-gift").addEventListener("click", startQuiz);
-    document.getElementById("accept-btn").addEventListener("click", acceptLove);
-    document.getElementById("final-no").addEventListener("pointerenter", () => dodge("final-no"));
-    document.getElementById("final-no").addEventListener("click", () => dodge("final-no"));
+    document.getElementById("open-gift").addEventListener("click", openUniverse);
+    document.getElementById("music-btn").addEventListener("click", toggleMusic);
+    document.querySelectorAll(".tab-btn").forEach((button, index) => button.addEventListener("click", () => switchTab(index)));
+    document.querySelectorAll(".flip-card").forEach((card) => card.addEventListener("click", () => flipCard(card)));
+    document.querySelectorAll(".voucher-item").forEach((voucher) => voucher.addEventListener("click", () => claimVoucher(voucher)));
   </script>
 </body>
 </html>
