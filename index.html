@@ -7,155 +7,59 @@
   <title>Kỷ niệm 5 tháng bên nhau ❤️</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef);
-      color: #444;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
+    body { min-height: 100vh; margin: 0; padding: 16px; display: grid; place-items: center; overflow-x: hidden; background: linear-gradient(135deg, #ff9a9e, #fecfef); color: #444; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
     button { font: inherit; }
-    .container {
-      width: min(100%, 430px);
-      padding: 30px 22px;
-      border-radius: 25px;
-      background: rgba(255, 255, 255, .94);
-      box-shadow: 0 15px 35px rgba(255, 105, 135, .3);
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
+    .container { width: min(100%, 430px); padding: 28px 20px; border-radius: 25px; background: rgba(255, 255, 255, .95); box-shadow: 0 15px 35px rgba(255, 105, 135, .3); position: relative; z-index: 2; text-align: center; }
     #gift-screen h2 { margin: 0 0 12px; color: #ff4b72; font-size: 22px; }
     #gift-screen p { margin: 0 0 25px; color: #666; font-size: 15px; }
-    .gift-box {
-      display: inline-block;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      font-size: 90px;
-      line-height: 1.2;
-      cursor: pointer;
-      animation: bounce 1.5s infinite;
-    }
+    .gift-box { display: inline-block; padding: 0; border: 0; background: transparent; font-size: 90px; line-height: 1.2; cursor: pointer; animation: bounce 1.5s infinite; }
     .gift-box:active { transform: scale(.9); }
-    button:focus-visible { outline: 3px solid #8a2450; outline-offset: 4px; }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25%, 75% { transform: translateY(-12px) rotate(-5deg); }
-      50% { transform: translateY(-12px) rotate(5deg); }
-    }
-    #quiz-screen { display: none; animation: fade-in .5s ease; }
-    .step-badge {
-      display: inline-block;
-      margin-bottom: 15px;
-      padding: 5px 14px;
-      border-radius: 20px;
-      background: #ffe3e8;
-      color: #ff3366;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .quiz-emoji { margin-bottom: 12px; font-size: 55px; }
-    #quiz-question {
-      min-height: 54px;
-      margin: 0 0 24px;
-      color: #333;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.5;
-    }
-    #card-screen { display: none; animation: fade-in .8s ease; }
-    @keyframes fade-in {
-      from { opacity: 0; transform: scale(.88); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .photo-frame {
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 4px solid #ff758c;
-      border-radius: 50%;
-      background: #fff0f3;
-      box-shadow: 0 5px 15px rgba(255, 117, 140, .35);
-      font-size: 48px;
-    }
+    button:focus-visible { outline: 3px solid #8a2450; outline-offset: 3px; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    #quiz-screen, #card-screen { display: none; animation: fade-in .5s ease; }
+    @keyframes fade-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+    .step-badge { display: inline-block; margin-bottom: 12px; padding: 5px 14px; border-radius: 20px; background: #ffe3e8; color: #ff3366; font-size: 13px; font-weight: 700; }
+    .quiz-emoji { margin-bottom: 10px; font-size: 50px; }
+    #quiz-question { margin: 0 0 16px; color: #333; font-size: 17.5px; font-weight: 600; line-height: 1.5; }
+    #hint-msg { min-height: 20px; margin: 0 0 12px; color: #e63946; font-size: 14px; font-weight: 600; }
+    .choice-grid { display: flex; flex-direction: column; gap: 10px; }
+    .choice-btn { padding: 11px 16px; border: 1.5px solid #ffb3c1; border-radius: 15px; background: #fff0f3; color: #d6336c; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+    .choice-btn:hover, .choice-btn:active { background: #ff4b72; color: #fff; }
+    .photo-frame { width: 105px; height: 105px; margin: 0 auto 12px; display: grid; place-items: center; overflow: hidden; border: 4px solid #ff758c; border-radius: 50%; background: #fff0f3; font-size: 46px; }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { margin: 0 0 12px; color: #ff3366; font-size: 20px; line-height: 1.35; }
-    .message {
-      margin-bottom: 16px;
-      font-size: 14.5px;
-      line-height: 1.65;
-      text-align: justify;
-      text-align-last: center;
-    }
-    .counter-box {
-      margin-bottom: 18px;
-      padding: 10px;
-      border: 1.5px dashed #ff758c;
-      border-radius: 15px;
-      background: #fff0f3;
-      color: #d6336c;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .counter-box span { color: #ff1e56; font-size: 19px; }
+    h1 { margin: 0 0 10px; color: #ff3366; font-size: 19.5px; line-height: 1.35; }
+    .message { margin-bottom: 14px; color: #444; font-size: 14.2px; line-height: 1.6; text-align: justify; text-align-last: center; }
+    .counter-box { margin-bottom: 16px; padding: 9px; border: 1.5px dashed #ff758c; border-radius: 15px; background: #fff0f3; color: #d6336c; font-size: 13.8px; font-weight: 700; }
+    .counter-box span { color: #ff1e56; font-size: 18px; }
     .btn-group { min-height: 44px; display: flex; justify-content: center; gap: 12px; }
-    .btn-group button {
-      padding: 10px 20px;
-      border: 0;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .2s ease;
-    }
-    .yes-style { background: linear-gradient(45deg, #ff3366, #ff6b8b); color: white; box-shadow: 0 5px 15px rgba(255, 51, 102, .4); }
+    .action-btn { padding: 10px 20px; border: 0; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .2s; }
+    .yes-style { background: linear-gradient(45deg, #ff3366, #ff6b8b); color: #fff; box-shadow: 0 5px 15px rgba(255, 51, 102, .4); }
     .yes-style:hover { transform: scale(1.05); }
     .no-style { background: #f1f3f5; color: #555; }
-    #reply-text { display: none; margin: 15px 0 0; color: #ff1e56; font-size: 16px; font-weight: 700; }
-    .heart {
-      position: fixed;
-      bottom: -20px;
-      z-index: 1;
-      pointer-events: none;
-      font-size: 24px;
-      animation: float-up 4s linear forwards;
-    }
-    @keyframes float-up {
-      from { transform: translateY(0) scale(.8); opacity: 1; }
-      to { transform: translateY(-105vh) scale(1.3); opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
+    #reply-text { display: none; margin: 14px 0 0; color: #ff1e56; font-size: 16px; font-weight: 700; }
+    .heart { position: fixed; bottom: -20px; z-index: 1; pointer-events: none; font-size: 24px; animation: float-up 4s linear forwards; }
+    @keyframes float-up { from { transform: translateY(0) scale(.8); opacity: 1; } to { transform: translateY(-105vh) scale(1.3); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <main class="container">
     <section id="gift-screen" aria-labelledby="gift-title">
       <h2 id="gift-title">Có một bất ngờ nhỏ cho chị! ✨</h2>
-      <p>Chị chạm vào hộp quà để mở khóa từng bí mật nhé</p>
+      <p>Chị chạm vào hộp quà để vượt qua 6 thử thách bí mật nhé</p>
       <button class="gift-box" id="open-gift" type="button" aria-label="Mở hộp quà">🎁</button>
     </section>
 
     <section id="quiz-screen" aria-labelledby="quiz-question" aria-hidden="true">
-      <div class="step-badge" id="step-label">Thử thách 1 / 3</div>
+      <div class="step-badge" id="step-label">Câu hỏi 1 / 6</div>
       <div class="quiz-emoji" id="quiz-emoji" aria-hidden="true">🥺</div>
-      <div id="quiz-question" aria-live="polite">Suốt 5 tháng qua, chị có thấy em là người thương chị và quan tâm chị nhất không?</div>
-      <div class="btn-group">
-        <button class="yes-style" id="quiz-yes" type="button">Chắc chắn rồi ❤️</button>
-        <button class="no-style" id="quiz-no" type="button">Hơi hơi thôi 😜</button>
-      </div>
+      <div id="quiz-question" aria-live="polite"></div>
+      <div id="hint-msg" role="status" aria-live="polite"></div>
+      <div id="answer-area"></div>
     </section>
 
     <section id="card-screen" aria-labelledby="card-title" aria-hidden="true">
+      <div class="step-badge">Câu hỏi cuối cùng (6 / 6) ❤️</div>
       <div class="photo-frame" id="avatar-box" aria-label="Ảnh kỷ niệm">
         <img src="anh.jpg" alt="Ảnh kỷ niệm của hai chúng ta" onerror="this.remove(); this.parentElement.textContent = '💑';">
       </div>
@@ -164,13 +68,10 @@
         Mong rằng tình yêu này sẽ gắn kết lâu hơn nữa. Với hành trình tuy không dài nhưng đủ để hai đứa hiểu nhau, quan tâm lẫn nhau và yêu thương lẫn nhau. Em trân quý từng giây từng phút em dành cho chị. Cột mốc 5 tháng này sẽ là bước đệm cho một tình yêu bền vững giữa chúng ta.<br><br>
         <strong>Nếu chị yêu em và bằng lòng, chị nguyện đi theo em chứ?</strong>
       </div>
-      <div class="counter-box">
-        Hành trình yêu của hai đứa mình:<br>
-        <span>5 tháng</span> (<span id="days-count" aria-live="polite">0</span> ngày bên nhau) 🥰
-      </div>
+      <div class="counter-box">Hành trình yêu của hai đứa mình:<br><span>5 tháng</span> (<span id="days-count" aria-live="polite">0</span> ngày bên nhau) 🥰</div>
       <div class="btn-group" id="action-buttons">
-        <button class="yes-style" id="accept-btn" type="button">Chị đồng ý ❤️</button>
-        <button class="no-style" id="final-no" type="button">Để suy nghĩ 😜</button>
+        <button class="action-btn yes-style" id="accept-btn" type="button">Chị đồng ý ❤️</button>
+        <button class="action-btn no-style" id="final-no" type="button">Để suy nghĩ 😜</button>
       </div>
       <p id="reply-text" role="status">Yayyy! Cảm ơn chị đã đồng ý, tụi mình sẽ cùng nhau đi thật xa nhé! 💖🥰</p>
     </section>
@@ -179,39 +80,36 @@
   <script>
     const startDate = "2026-07-15";
     const questions = [
-      {
-        emoji: "🥺",
-        text: "Suốt 5 tháng qua, chị có thấy em là người thương chị và quan tâm chị nhất không?",
-        yesText: "Chắc chắn rồi ❤️",
-        noText: "Hơi hơi thôi 😜"
-      },
-      {
-        emoji: "🤝",
-        text: "Sau này lỡ hai đứa có giận dỗi vu vơ, chị hứa là không được im lặng mà phải cùng em làm hòa nhé?",
-        yesText: "Chị hứa luôn 🥰",
-        noText: "Còn tùy nha 😝"
-      },
-      {
-        emoji: "🚀",
-        text: "Chị có sẵn sàng cùng em đi tiếp từ mốc 5 tháng này sang 1 năm, 5 năm và lâu hơn nữa không?",
-        yesText: "Sẵn sàng luôn 💖",
-        noText: "Để xem đã 🙈"
-      }
+      { type: "dodge", emoji: "🥺", text: "Suốt 5 tháng qua, chị có thấy em là người thương chị và quan tâm chị nhất không?", yesText: "Chắc chắn rồi ❤️", noText: "Hơi hơi thôi 😜" },
+      { type: "dodge", emoji: "🤝", text: "Sau này lỡ hai đứa có giận dỗi vu vơ, chị hứa là không được im lặng mà phải cùng em làm hòa nhé?", yesText: "Chị hứa luôn 🥰", noText: "Còn tùy nha 😝" },
+      { type: "choice", emoji: "🎂", text: "Thử thách trí nhớ: Ngày sinh nhật của em là ngày bao nhiêu?", options: [
+        { label: "A. 19/02", correct: false, msg: "Sai mất rồi, đảo ngược số mất tiêu! Thử lại nào 😜" },
+        { label: "B. 12/09", correct: true },
+        { label: "C. 21/09", correct: false, msg: "Suýt đúng rồi chị ơi, chọn lại đi nè 🙈" },
+        { label: "D. 12/10", correct: false, msg: "Lệch mất 1 tháng rồi, nghĩ kỹ lại xem nào 😆" }
+      ] },
+      { type: "choice", emoji: "🎮", text: "Đố chị biết tựa game yêu thích của em là game nào?", options: [
+        { label: "A. Free Fire", correct: false, msg: "Đúng nhưng chưa đủ chị ơi, em còn chơi game khác nữa! 😜" },
+        { label: "B. Liên Quân Mobile", correct: false, msg: "Cũng thích nhưng vẫn còn thiếu nha chị yêu! 😆" },
+        { label: "C. Brawl Stars", correct: false, msg: "Chuẩn luôn nhưng chưa hết đâu, chọn lại đi nè! 🔥" },
+        { label: "D. Tất cả các game trên ❤️", correct: true }
+      ] },
+      { type: "dodge", emoji: "🚀", text: "Chị có sẵn sàng cùng em đi tiếp từ mốc 5 tháng này sang 1 năm, 5 năm và lâu hơn nữa không?", yesText: "Sẵn sàng luôn 💖", noText: "Để xem đã 🙈" }
     ];
     let currentStep = 0;
     let heartTimer;
 
-    function setScreen(screenToShow) {
+    const giftScreen = document.getElementById("gift-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const cardScreen = document.getElementById("card-screen");
+
+    function setScreen(activeScreen) {
       for (const screen of [giftScreen, quizScreen, cardScreen]) {
-        const visible = screen === screenToShow;
+        const visible = screen === activeScreen;
         screen.style.display = visible ? "block" : "none";
         screen.setAttribute("aria-hidden", String(!visible));
       }
     }
-
-    const giftScreen = document.getElementById("gift-screen");
-    const quizScreen = document.getElementById("quiz-screen");
-    const cardScreen = document.getElementById("card-screen");
 
     function startQuiz() {
       currentStep = 0;
@@ -222,13 +120,40 @@
 
     function renderQuestion() {
       const question = questions[currentStep];
-      document.getElementById("step-label").textContent = `Thử thách ${currentStep + 1} / ${questions.length}`;
+      document.getElementById("step-label").textContent = `Câu hỏi ${currentStep + 1} / 6`;
       document.getElementById("quiz-emoji").textContent = question.emoji;
       document.getElementById("quiz-question").textContent = question.text;
-      document.getElementById("quiz-yes").textContent = question.yesText;
-      const noButton = document.getElementById("quiz-no");
-      noButton.textContent = question.noText;
-      noButton.style.transform = "translate(0, 0)";
+      document.getElementById("hint-msg").textContent = "";
+      const answerArea = document.getElementById("answer-area");
+      answerArea.replaceChildren();
+
+      if (question.type === "dodge") {
+        const group = document.createElement("div");
+        group.className = "btn-group";
+        const yesButton = document.createElement("button");
+        yesButton.className = "action-btn yes-style";
+        yesButton.type = "button";
+        yesButton.textContent = question.yesText;
+        yesButton.addEventListener("click", nextQuestion);
+        const noButton = createDodgeButton("quiz-no", question.noText);
+        group.append(yesButton, noButton);
+        answerArea.appendChild(group);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "choice-grid";
+        for (const option of question.options) {
+          const button = document.createElement("button");
+          button.className = "choice-btn";
+          button.type = "button";
+          button.textContent = option.label;
+          button.addEventListener("click", () => {
+            if (option.correct) nextQuestion();
+            else document.getElementById("hint-msg").textContent = option.msg;
+          });
+          grid.appendChild(button);
+        }
+        answerArea.appendChild(grid);
+      }
     }
 
     function nextQuestion() {
@@ -249,8 +174,20 @@
       document.getElementById("days-count").textContent = Math.max(0, Math.floor((today - start) / 86400000));
     }
 
+    function createDodgeButton(id, label) {
+      const button = document.createElement("button");
+      button.id = id;
+      button.className = "action-btn no-style";
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("pointerenter", () => dodge(id));
+      button.addEventListener("click", () => dodge(id));
+      return button;
+    }
+
     function dodge(buttonId) {
       const button = document.getElementById(buttonId);
+      if (!button) return;
       const x = Math.random() * 160 - 80;
       const y = Math.random() * 120 - 60;
       button.style.transform = `translate(${x}px, ${y}px)`;
@@ -259,7 +196,7 @@
     function acceptLove() {
       document.getElementById("action-buttons").hidden = true;
       document.getElementById("reply-text").style.display = "block";
-      for (let i = 0; i < 20; i++) window.setTimeout(createHeart, i * 80);
+      for (let i = 0; i < 25; i++) window.setTimeout(createHeart, i * 70);
     }
 
     function createHeart() {
@@ -275,9 +212,6 @@
     }
 
     document.getElementById("open-gift").addEventListener("click", startQuiz);
-    document.getElementById("quiz-yes").addEventListener("click", nextQuestion);
-    document.getElementById("quiz-no").addEventListener("pointerenter", () => dodge("quiz-no"));
-    document.getElementById("quiz-no").addEventListener("click", () => dodge("quiz-no"));
     document.getElementById("accept-btn").addEventListener("click", acceptLove);
     document.getElementById("final-no").addEventListener("pointerenter", () => dodge("final-no"));
     document.getElementById("final-no").addEventListener("click", () => dodge("final-no"));
